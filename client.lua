@@ -1,16 +1,10 @@
 local hasPhone = false
 
-local function doPhoneCheck(isUnload, totalCount)
+local function doPhoneCheck(isUnload)
     hasPhone = false
 
     if isUnload then
         exports.npwd:setPhoneDisabled(true)
-        return
-    end
-
-    if totalCount then
-        hasPhone = totalCount > 0
-        exports.npwd:setPhoneDisabled(not hasPhone)
         return
     end
 
@@ -45,10 +39,11 @@ RegisterNetEvent('QBCore:Client:OnPlayerUnload', function()
     TriggerServerEvent('qbx_npwd:server:UnloadPlayer')
 end)
 
-AddEventHandler('ox_inventory:itemCount', function(itemName, totalCount)
+AddEventHandler('ox_inventory:itemCount', function(itemName)
     for i = 1, #PhoneList do
         if PhoneList[i] == itemName then
-            doPhoneCheck(false, totalCount)
+            Wait(0) -- the item `phone` of ox_inventory sets the state itself right after this event
+            doPhoneCheck()
             break
         end
     end
