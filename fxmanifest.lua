@@ -2,7 +2,7 @@ fx_version 'cerulean'
 game 'gta5'
 
 description 'A simple bridge resource for Qbox Compatibility for NPWD'
-version '1.0.0'
+version '1.1.0'
 repository 'https://github.com/Qbox-Project/qbx_npwd'
 
 shared_scripts {
